@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Hogar - Adaptativo</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #fdfdfd; color: #333; }
+        header { background: #2c3e50; color: white; padding: 20px; text-align: center; }
+        .dashboard { display: grid; gap: 15px; padding: 20px; }
+
+        /* Estilo de los controles */
+        .control-card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-bottom: 5px solid #3498db;
+            text-align: center;
+        }
+
+        /* --- CONFIGURACIÓN ADAPTATIVA --- */
+
+        /* ESCRITORIO (PC): 4 columnas de tamaño fijo */
+        @media (min-width: 1025px) {
+            .dashboard { grid-template-columns: 250px 250px 250px 250px; justify-content: center; }
+            header { background: #2c3e50; }
+        }
+
+        /* TABLET: 2 columnas de tamaño fijo */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .dashboard { grid-template-columns: 300px 300px; justify-content: center; }
+            header { background: #16a085; }
+        }
+
+        /* MÓVIL: 1 columna al 100% */
+        @media (max-width: 600px) {
+            .dashboard { grid-template-columns: 100%; }
+            header { background: #e67e22; }
+            .control-card { border-bottom: 5px solid #e67e22; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Smart Home System</h1>
+        <p>Ajuste fijo por dispositivo</p>
+    </header>
+
+    <div class="dashboard">
+        <div class="control-card"><h3>💡 Luces</h3><p>Encendido</p></div>
+        <div class="control-card"><h3>🌡️ Clima</h3><p>22°C</p></div>
+        <div class="control-card"><h3>🔒 Puerta</h3><p>Bloqueada</p></div>
+        <div class="control-card"><h3>📶 WiFi</h3><p>Excelente</p></div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.control-card').forEach(card => {
+            card.onclick = () => alert("Comando enviado al dispositivo...");
+        });
+    </script>
+</body>
+</html>
